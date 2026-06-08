@@ -36,6 +36,15 @@ public class QuickCheck {
    * @return the sum of all odd-valued nodes
    */
   public static int oddSum(TreeNode<Integer> node) {
-      return -1;
+    if (node == null) return 0;
+
+    int leftSum = oddSum(node.left);
+    int rightSum = oddSum(node.right);
+
+    if (node.value % 2 != 0) {
+      return node.value + leftSum + rightSum;
+    } else {
+      return 0 + leftSum + rightSum;
+    }
   }
 }
